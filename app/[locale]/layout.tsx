@@ -1,0 +1,51 @@
+// app/[locale]/layout.tsx
+import "../globals.css";
+import { ReactNode } from "react";
+import { Locale, defaultLocale, isLocale } from "../../lib/i18n";
+import { getMessages } from "../../lib/messages";
+
+type LayoutParams = {
+    locale: string;
+};
+
+type LayoutProps = {
+    children: ReactNode;
+    params: Promise<LayoutParams>;
+};
+
+export async function generateStaticParams() {
+    return [{ locale: "en" }, { locale: "fa" }];
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<LayoutParams>;
+}) {
+    const { locale: rawLocale } = await params;
+    const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+    const m = getMessages(locale);
+
+    return {
+        title:
+            locale === "en"
+                ? "Datapd | Managed Hosting & Domains"
+                : "Datapd | هاستینگ و دامنه مدیریت‌شده",
+        description: m.hero.subtitle,
+    };
+}
+
+export default async function LocaleLayout({
+    children,
+    params,
+}: LayoutProps) {
+    const { locale: rawLocale } = await params;
+    const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+    const dir = locale === "fa" ? "rtl" : "ltr";
+
+    return (
+        <html lang={locale} dir={dir}>
+            <body className="main-container">{children}</body>
+        </html>
+    );
+}
