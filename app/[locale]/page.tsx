@@ -15,67 +15,69 @@ import TestimonialsSection from "../../components/sections/Testimonials";
 import BlogSection from "../../components/sections/BlogSection";
 import FaqSection from "../../components/sections/Faq";
 import ContactSection from "../../components/sections/Contact";
+import BackToTop from "../../components/ui/BacktoTop";
 
 type PageProps = {
-    params: Promise<{ locale: string }>;
+  params: Promise<{ locale: string }>;
 };
 
 export default function LocalePage({ params }: PageProps) {
-    const { locale: rawLocale } = use(params);
-    const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
+  const { locale: rawLocale } = use(params);
+  const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
 
-    const messages = getMessages(locale);
+  const messages = getMessages(locale);
 
-    const navItems = [
-        { id: "home", label: messages.nav.home },
-        { id: "services", label: messages.nav.services },
-        { id: "features", label: messages.nav.features },
-        { id: "pricing", label: messages.nav.pricing },
-        { id: "testimonials", label: messages.nav.testimonials },
-        { id: "blog", label: messages.nav.blog },
-        { id: "contact", label: messages.nav.contact },
-    ];
+  const navItems = [
+    { id: "home", label: messages.nav.home },
+    { id: "services", label: messages.nav.services },
+    { id: "features", label: messages.nav.features },
+    { id: "pricing", label: messages.nav.pricing },
+    { id: "testimonials", label: messages.nav.testimonials },
+    { id: "blog", label: messages.nav.blog },
+    { id: "contact", label: messages.nav.contact },
+  ];
 
-    const handleNavClick = useCallback((id: string) => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    }, []);
+  const handleNavClick = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, []);
 
-    return (
-        <>
-            <Header locale={locale} navItems={navItems} onNavClick={handleNavClick} />
-            <main>
-                <section id="home">
-                    <Hero locale={locale} />
-                </section>
-                <section id="trusted">
-                    <TrustedBy locale={locale} />
-                </section>
-                <section id="services">
-                    <Steps locale={locale} />
-                </section>
-                <section id="features">
-                    <FeaturesSection locale={locale} />
-                </section>
-                <section id="pricing">
-                    <PricingSection locale={locale} />
-                </section>
-                <section id="testimonials">
-                    <TestimonialsSection locale={locale} />
-                </section>
-                <section id="blog">
-                    <BlogSection locale={locale} />
-                </section>
-                <section id="faq">
-                    <FaqSection locale={locale} />
-                </section>
-                <section id="contact">
-                    <ContactSection locale={locale} />
-                </section>
-            </main>
-            <Footer locale={locale} />
-        </>
-    );
+  return (
+    <>
+      <Header locale={locale} navItems={navItems} onNavClick={handleNavClick} />
+      <main className="pt-20">
+        <section id="home">
+          <Hero locale={locale} />
+        </section>
+        <section id="trusted">
+          <TrustedBy locale={locale} />
+        </section>
+        <section id="services">
+          <Steps locale={locale} />
+        </section>
+        <section id="features">
+          <FeaturesSection locale={locale} />
+        </section>
+        <section id="pricing">
+          <PricingSection locale={locale} />
+        </section>
+        <section id="testimonials">
+          <TestimonialsSection locale={locale} />
+        </section>
+        <section id="blog">
+          <BlogSection locale={locale} />
+        </section>
+        <section id="faq">
+          <FaqSection locale={locale} />
+        </section>
+        <section id="contact">
+          <ContactSection locale={locale} />
+        </section>
+      </main>
+      <Footer locale={locale} />
+      <BackToTop />
+    </>
+  );
 }

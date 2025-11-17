@@ -36,13 +36,13 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
     };
 
     return (
-        <header className="fixed inset-x-0 top-0 z-30 bg-porcelain-50/90 backdrop-blur border-b border-porcelain-200">
+        <header className="fixed inset-x-0 top-0 z-50 bg-porcelain-50/85 backdrop-blur-xl border-b border-porcelain-200">
             <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
                 <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-beige-500 text-xs font-bold text-porcelain-50">
+                    <div className="h-9 w-9 rounded-full bg-gradient-to-br from-beige-500 to-beige-600 flex items-center justify-center text-xs font-bold text-porcelain-50 shadow-md">
                         D
                     </div>
-                    <span className="text-base font-semibold text-carbon-black-900">
+                    <span className="text-lg font-semibold text-carbon-black-900">
                         Datapd
                     </span>
                 </div>
@@ -52,17 +52,19 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
                         <button
                             key={item.id}
                             onClick={() => handleNav(item.id)}
-                            className="text-carbon-black-700 hover:text-beige-600 transition-colors"
+                            className="nav-link"
                         >
                             {item.label}
                         </button>
                     ))}
-                    <Button className="ml-2" onClick={() => handleNav("contact")}>
+                    <Button onClick={() => handleNav("contact")} className="ml-4">
                         Download
                     </Button>
-                    <div className="flex items-center gap-2 text-xs">
+                    <div className="flex items-center gap-1 text-xs">
                         <button
-                            className={`px-1 transition-opacity ${locale === "en" ? "font-semibold" : "opacity-60"
+                            className={`px-2 py-1 rounded-md transition-colors ${locale === "en"
+                                    ? "text-beige-600 font-semibold"
+                                    : "text-carbon-black-600 hover:bg-porcelain-100"
                                 }`}
                             onClick={() => switchLocale("en")}
                         >
@@ -70,7 +72,9 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
                         </button>
                         <span className="text-carbon-black-400">/</span>
                         <button
-                            className={`px-1 transition-opacity ${locale === "fa" ? "font-semibold" : "opacity-60"
+                            className={`px-2 py-1 rounded-md transition-colors ${locale === "fa"
+                                    ? "text-beige-600 font-semibold"
+                                    : "text-carbon-black-600 hover:bg-porcelain-100"
                                 }`}
                             onClick={() => switchLocale("fa")}
                         >
@@ -80,55 +84,65 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
                 </nav>
 
                 <button
-                    className="inline-flex items-center justify-center rounded-md border border-porcelain-300 p-2 md:hidden"
+                    className="md:hidden p-2 rounded-full hover:bg-porcelain-100"
                     onClick={() => setOpen((v) => !v)}
+                    aria-label="Toggle menu"
                 >
-                    <div className="flex flex-col gap-1">
-                        <span className="block h-0.5 w-5 bg-carbon-black-800" />
-                        <span className="block h-0.5 w-5 bg-carbon-black-800" />
-                        <span className="block h-0.5 w-5 bg-carbon-black-800" />
-                    </div>
+                    <svg
+                        className="w-5 h-5 text-carbon-black-800"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                    >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d={open ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                        />
+                    </svg>
                 </button>
             </div>
 
-            {open && (
-                <div className="border-t border-porcelain-200 bg-porcelain-50 md:hidden">
-                    <div className="flex flex-col gap-2 px-4 py-3 text-sm">
-                        {navItems.map((item) => (
-                            <button
-                                key={item.id}
-                                onClick={() => handleNav(item.id)}
-                                className="w-full text-left text-carbon-black-800 py-1"
-                            >
-                                {item.label}
-                            </button>
-                        ))}
-                        <Button
-                            className="mt-2 w-full justify-center"
-                            onClick={() => handleNav("contact")}
+            <div
+                className={`md:hidden overflow-hidden bg-porcelain-50/95 backdrop-blur-lg border-t border-porcelain-200 transition-all duration-300 ${open ? "max-h-[70vh] py-4" : "max-h-0 py-0"
+                    }`}
+            >
+                <div className="flex max-h-[60vh] w-full flex-col items-center gap-2 overflow-y-auto px-4">
+                    {navItems.map((item) => (
+                        <button
+                            key={item.id}
+                            onClick={() => handleNav(item.id)}
+                            className="w-full rounded-lg py-3 text-center text-sm font-medium text-carbon-black-700 hover:bg-porcelain-100 hover:text-beige-600"
                         >
-                            Download
-                        </Button>
-                        <div className="mt-2 flex items-center gap-2 text-xs">
-                            <button
-                                className={`px-1 ${locale === "en" ? "font-semibold" : "opacity-60"
-                                    }`}
-                                onClick={() => switchLocale("en")}
-                            >
-                                EN
-                            </button>
-                            <span className="text-carbon-black-400">/</span>
-                            <button
-                                className={`px-1 ${locale === "fa" ? "font-semibold" : "opacity-60"
-                                    }`}
-                                onClick={() => switchLocale("fa")}
-                            >
-                                FA
-                            </button>
-                        </div>
+                            {item.label}
+                        </button>
+                    ))}
+                    <Button className="w-full mt-2" onClick={() => handleNav("contact")}>
+                        Download
+                    </Button>
+                    <div className="mt-4 flex w-full gap-2">
+                        <button
+                            className={`flex-1 py-2.5 rounded-lg text-xs font-semibold ${locale === "en"
+                                    ? "bg-beige-500 text-porcelain-50 shadow-sm"
+                                    : "bg-porcelain-200 text-carbon-black-700 hover:bg-porcelain-300"
+                                }`}
+                            onClick={() => switchLocale("en")}
+                        >
+                            English
+                        </button>
+                        <button
+                            className={`flex-1 py-2.5 rounded-lg text-xs font-semibold ${locale === "fa"
+                                    ? "bg-beige-500 text-porcelain-50 shadow-sm"
+                                    : "bg-porcelain-200 text-carbon-black-700 hover:bg-porcelain-300"
+                                }`}
+                            onClick={() => switchLocale("fa")}
+                        >
+                            [translate:فارسی]
+                        </button>
                     </div>
                 </div>
-            )}
+            </div>
         </header>
     );
 }
