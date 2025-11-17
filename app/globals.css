@@ -223,8 +223,9 @@
 
     /* Loader components */
     .loader-text {
-        margin-top: 0.75rem;
-        font-size: 0.9rem;
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        /* بزرگ‌تر از 0.9rem */
         color: var(--color-text-secondary);
         text-align: center;
     }
@@ -237,7 +238,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 40vh;
+        min-height: 60vh;
+        /* فضای بیشتر برای لودینگ */
     }
 
     .container_SevMini {
@@ -247,14 +249,19 @@
         flex-direction: column;
     }
 
+    /* آیکون روح زیر، کمی بزرگ‌تر و پایین‌تر */
     .Ghost {
-        transform: translate(0px, -25px);
+        transform: translate(0px, -35px) scale(1.4);
         z-index: -1;
         animation: loader-opacidad 4s infinite ease-in-out;
     }
 
+    /* آیکون اصلی، بزرگ‌تر با اسکیل */
     .SevMini {
         animation: loader-rebote 4s infinite ease-in-out;
+        transform-origin: center;
+        scale: 1.6;
+        /* 1.6 برابر سایز فعلی */
     }
 
     #strobe_led1 {
