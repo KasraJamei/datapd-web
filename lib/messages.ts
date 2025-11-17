@@ -90,6 +90,9 @@ type Messages = {
         bottomLeft: string;
         bottomRight: string;
     };
+    loading: {
+        message: string;
+    };
 };
 
 export const messages: Record<Locale, Messages> = {
@@ -298,6 +301,9 @@ export const messages: Record<Locale, Messages> = {
             bottomLeft: "2025 © Datapd. All rights reserved.",
             bottomRight: "Built on modern cloud infrastructure.",
         },
+        loading: {
+            message: "Preparing your Datapd experience...",
+        },
     },
     fa: {
         nav: {
@@ -504,6 +510,10 @@ export const messages: Record<Locale, Messages> = {
             bottomLeft: "۲۰۲۵ © Datapd. تمامی حقوق محفوظ است.",
             bottomRight: "ساخته شده روی زیرساخت ابری مدرن.",
         },
+        loading: {
+            message: "در حال آماده‌سازی تجربه Datapd برای شما...",
+        },
+
     },
 };
 
