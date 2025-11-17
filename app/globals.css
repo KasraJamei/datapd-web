@@ -1,6 +1,8 @@
+/* file: styles/globals.css */
+/* Directory: styles */
+
 @import "tailwindcss";
 
-/* theme colors */
 @theme {
     --color-porcelain-50: #f5f5ef;
     --color-porcelain-100: #ececdf;
@@ -69,7 +71,6 @@
     --color-primary-container: var(--color-palm-leaf-100);
 }
 
-/* base */
 @layer base {
     * {
         margin: 0;
@@ -89,7 +90,6 @@
     }
 }
 
-/* components */
 @layer components {
     .btn {
         @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold border transition-all duration-300 cursor-pointer;
@@ -103,7 +103,6 @@
         @apply bg-transparent border-neutral-300 text-neutral-900 hover:bg-neutral-100 hover:border-lime-500;
     }
 
-    /* light glass button */
     .btn-glass {
         position: relative;
         display: inline-flex;
@@ -173,7 +172,6 @@
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
     }
 
-    /* back-to-top arrow colors */
     .backtotop-icon-light {
         color: var(--color-carbon-black-900);
         stroke: currentColor;
@@ -215,7 +213,6 @@
     }
 }
 
-/* utilities */
 @layer utilities {
     .bg-background-50 {
         background-color: var(--color-background-50);
