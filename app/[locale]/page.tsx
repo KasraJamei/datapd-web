@@ -1,7 +1,7 @@
-// app/[locale]/page.tsx
+// file: app/[locale]/page.tsx
 "use client";
 
-import { use, useCallback } from "react";
+import { use, useCallback, useEffect, useState } from "react";
 import { Locale, isLocale, defaultLocale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
 import Header from "../../components/layout/Header";
@@ -16,6 +16,7 @@ import BlogSection from "../../components/sections/BlogSection";
 import FaqSection from "../../components/sections/Faq";
 import ContactSection from "../../components/sections/Contact";
 import BackToTop from "../../components/ui/BacktoTop";
+import Loader from "../../components/ui/Loader";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -43,6 +44,21 @@ export default function LocalePage({ params }: PageProps) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, []);
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background-50">
+        <Loader message={messages.loading.message} />
+      </div>
+    );
+  }
 
   return (
     <>
