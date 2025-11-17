@@ -45,7 +45,29 @@ export default async function LocaleLayout({
 
     return (
         <html lang={locale} dir={dir}>
-            <body className="main-container">{children}</body>
+            <body className="main-container">
+                {/* فیلتر Liquid Glass برای دکمه‌ها */}
+                <svg width="0" height="0" style={{ position: "absolute" }}>
+                    <filter id="btn-glass">
+                        <feTurbulence
+                            type="turbulence"
+                            baseFrequency="0.02"
+                            numOctaves="3"
+                            seed="2"
+                            result="turb"
+                        />
+                        <feDisplacementMap
+                            in="SourceGraphic"
+                            in2="turb"
+                            scale="20"
+                            xChannelSelector="R"
+                            yChannelSelector="G"
+                        />
+                    </filter>
+                </svg>
+
+                {children}
+            </body>
         </html>
     );
 }

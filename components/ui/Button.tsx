@@ -1,7 +1,7 @@
 // components/ui/Button.tsx
 import { ReactNode } from "react";
 
-type Variant = "primary" | "outline" | "liquid";
+type Variant = "primary" | "outline" | "glass";
 
 type ButtonProps = {
     children: ReactNode;
@@ -21,15 +21,13 @@ export default function Button({
     const variants: Record<Variant, string> = {
         primary: "btn btn-primary",
         outline: "btn btn-outline",
-        liquid: "btn-liquid",
+        glass: "btn-glass",
     };
 
+    const base = variants[variant];
+
     return (
-        <button
-            type={type}
-            onClick={onClick}
-            className={`${variants[variant]} ${className}`}
-        >
+        <button type={type} onClick={onClick} className={`${base} ${className}`}>
             <span>{children}</span>
         </button>
     );
