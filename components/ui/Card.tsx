@@ -20,9 +20,5 @@ export default function Card({
         dark: "card-dark",
     };
 
-    return (
-        <div className={`${variants[variant]} ${className}`}>
-            {children}
-        </div>
-    );
+    return <div className={`${variants[variant]} ${className}`}>{children}</div>;
 }

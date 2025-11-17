@@ -24,7 +24,7 @@ export default function Hero({ locale }: Props) {
                         {m.hero.subtitle}
                     </p>
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                        <Button variant="liquid">{m.hero.ctaPrimary}</Button>
+                        <Button variant="glass">{m.hero.ctaPrimary}</Button>
                         <Button variant="outline">{m.hero.ctaSecondary}</Button>
                     </div>
                     <div className="mt-12 grid gap-6 sm:grid-cols-2">

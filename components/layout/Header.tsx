@@ -1,9 +1,11 @@
 // components/layout/Header.tsx
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Locale } from "../../lib/i18n";
 import Button from "../ui/Button";
+import GlassToggle from "../ui/GlassToggle";
+import Sidebar from "../ui/Sidebar";
 
 type NavItem = {
     id: string;
@@ -18,6 +20,34 @@ type HeaderProps = {
 
 export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
     const [open, setOpen] = useState(false);
+    const [darkMode, setDarkMode] = useState(false);
+
+    const isRTL =
+        typeof document !== "undefined"
+            ? document.documentElement.getAttribute("dir") === "rtl"
+            : locale === "fa";
+
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const root = document.documentElement;
+        if (darkMode) {
+            root.classList.add("dark");
+        } else {
+            root.classList.remove("dark");
+        }
+    }, [darkMode]);
+
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth >= 1024) {
+                setOpen(false);
+            }
+        };
+        if (typeof window !== "undefined") {
+            window.addEventListener("resize", handleResize);
+            return () => window.removeEventListener("resize", handleResize);
+        }
+    }, []);
 
     const handleNav = (id: string) => {
         onNavClick(id);
@@ -35,114 +65,208 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
         window.location.href = next;
     };
 
+    // hamburger: LTR left, RTL right
+    const burgerContainer = isRTL
+        ? "absolute right-4 top-1/2 -translate-y-1/2 lg:hidden"
+        : "absolute left-4 top-1/2 -translate-y-1/2 lg:hidden";
+
+    // logo: center on small, hard left on desktop (both RTL/LTR)
+    const logoContainer =
+        "flex flex-1 lg:flex-none items-center gap-4 justify-center lg:justify-start";
+
+    const rightCluster = isRTL
+        ? "hidden lg:flex items-center justify-end gap-5"
+        : "hidden lg:flex items-center justify-end gap-5";
+
     return (
-        <header className="fixed inset-x-0 top-0 z-50 bg-porcelain-50/85 backdrop-blur-xl border-b border-porcelain-200">
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-                <div className="flex items-center gap-2">
-                    <div className="h-9 w-9 rounded-full bg-gradient-to-br from-beige-500 to-beige-600 flex items-center justify-center text-xs font-bold text-porcelain-50 shadow-md">
-                        D
-                    </div>
-                    <span className="text-lg font-semibold text-carbon-black-900">
-                        Datapd
-                    </span>
-                </div>
-
-                <nav className="hidden items-center gap-6 text-sm md:flex">
-                    {navItems.map((item) => (
+        <>
+            <header className="fixed inset-x-0 top-0 z-50 bg-[rgba(245,245,239,0.9)] backdrop-blur-xl border-b border-[rgba(0,0,0,0.06)]">
+                <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-4 gap-4">
+                    <div className={burgerContainer}>
                         <button
-                            key={item.id}
-                            onClick={() => handleNav(item.id)}
-                            className="nav-link"
+                            className="p-3 cursor-pointer"
+                            onClick={() => setOpen((v) => !v)}
+                            aria-label="Toggle menu"
                         >
-                            {item.label}
-                        </button>
-                    ))}
-                    <Button onClick={() => handleNav("contact")} className="ml-4">
-                        Download
-                    </Button>
-                    <div className="flex items-center gap-1 text-xs">
-                        <button
-                            className={`px-2 py-1 rounded-md transition-colors ${locale === "en"
-                                    ? "text-beige-600 font-semibold"
-                                    : "text-carbon-black-600 hover:bg-porcelain-100"
-                                }`}
-                            onClick={() => switchLocale("en")}
-                        >
-                            EN
-                        </button>
-                        <span className="text-carbon-black-400">/</span>
-                        <button
-                            className={`px-2 py-1 rounded-md transition-colors ${locale === "fa"
-                                    ? "text-beige-600 font-semibold"
-                                    : "text-carbon-black-600 hover:bg-porcelain-100"
-                                }`}
-                            onClick={() => switchLocale("fa")}
-                        >
-                            FA
+                            <svg
+                                className="w-7 h-7"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d={
+                                        open
+                                            ? "M6 18L18 6M6 6l12 12"
+                                            : "M4 6h16M4 12h16M4 18h16"
+                                    }
+                                />
+                            </svg>
                         </button>
                     </div>
-                </nav>
 
-                <button
-                    className="md:hidden p-2 rounded-full hover:bg-porcelain-100"
-                    onClick={() => setOpen((v) => !v)}
-                    aria-label="Toggle menu"
-                >
-                    <svg
-                        className="w-5 h-5 text-carbon-black-800"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d={open ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                    <div className={logoContainer}>
+                        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[var(--color-beige-500)] to-[var(--color-beige-600)] flex items-center justify-center text-base font-bold text-[var(--color-porcelain-50)] shadow-md">
+                            D
+                        </div>
+                        <span className="text-lg md:text-2xl font-semibold text-[var(--color-carbon-black-900)]">
+                            Datapd
+                        </span>
+                    </div>
+
+                    <nav className="hidden lg:flex items-center gap-5 text-base absolute left-1/2 -translate-x-1/2">
+                        {navItems.map((item) => (
+                            <Button
+                                key={item.id}
+                                variant="glass"
+                                className="px-5 py-2 text-base"
+                                onClick={() => handleNav(item.id)}
+                            >
+                                {item.label}
+                            </Button>
+                        ))}
+                    </nav>
+
+                    <div className={rightCluster}>
+                        <GlassToggle
+                            value={darkMode ? "dark" : "light"}
+                            onChange={(key) => setDarkMode(key === "dark")}
+                            options={[
+                                {
+                                    key: "light",
+                                    label: (
+                                        <svg
+                                            className="h-5 w-5"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                        >
+                                            <circle cx="12" cy="12" r="4" />
+                                            <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5.64 5.64 4.22 4.22M19.78 19.78l-1.42-1.42M5.64 18.36 4.22 19.78M19.78 4.22l-1.42 1.42" />
+                                        </svg>
+                                    ),
+                                },
+                                {
+                                    key: "dark",
+                                    label: (
+                                        <svg
+                                            className="h-5 w-5"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                        >
+                                            <path d="M21 12.79A9 9 0 0 1 12.21 3 7 7 0 1 0 21 12.79z" />
+                                        </svg>
+                                    ),
+                                },
+                            ]}
                         />
-                    </svg>
-                </button>
-            </div>
+                        <GlassToggle
+                            value={locale}
+                            onChange={(key) =>
+                                key === "en" || key === "fa" ? switchLocale(key as Locale) : undefined
+                            }
+                            options={[
+                                { key: "en", label: "EN" },
+                                { key: "fa", label: "FA" },
+                            ]}
+                        />
+                    </div>
+                </div>
+            </header>
 
+            {/* mobile dropdown under header */}
             <div
-                className={`md:hidden overflow-hidden bg-porcelain-50/95 backdrop-blur-lg border-t border-porcelain-200 transition-all duration-300 ${open ? "max-h-[70vh] py-4" : "max-h-0 py-0"
-                    }`}
+                className={`fixed inset-x-0 top-[72px] z-40 bg-[rgba(245,245,239,0.95)] backdrop-blur-lg border-t border-[rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden ${open ? "max-h-[80vh] py-4" : "max-h-0 py-0"
+                    } sm:hidden`}
             >
-                <div className="flex max-h-[60vh] w-full flex-col items-center gap-2 overflow-y-auto px-4">
+                <div
+                    className={`flex max-h-[calc(80vh-2rem)] flex-col gap-3 overflow-y-auto px-6 ${isRTL ? "items-end text-right" : "items-start text-left"
+                        }`}
+                >
                     {navItems.map((item) => (
-                        <button
+                        <Button
                             key={item.id}
+                            variant="glass"
+                            className={`w-full text-base py-3 ${isRTL ? "text-right" : "text-left"
+                                }`}
                             onClick={() => handleNav(item.id)}
-                            className="w-full rounded-lg py-3 text-center text-sm font-medium text-carbon-black-700 hover:bg-porcelain-100 hover:text-beige-600"
                         >
                             {item.label}
-                        </button>
+                        </Button>
                     ))}
-                    <Button className="w-full mt-2" onClick={() => handleNav("contact")}>
-                        Download
-                    </Button>
-                    <div className="mt-4 flex w-full gap-2">
-                        <button
-                            className={`flex-1 py-2.5 rounded-lg text-xs font-semibold ${locale === "en"
-                                    ? "bg-beige-500 text-porcelain-50 shadow-sm"
-                                    : "bg-porcelain-200 text-carbon-black-700 hover:bg-porcelain-300"
-                                }`}
-                            onClick={() => switchLocale("en")}
-                        >
-                            English
-                        </button>
-                        <button
-                            className={`flex-1 py-2.5 rounded-lg text-xs font-semibold ${locale === "fa"
-                                    ? "bg-beige-500 text-porcelain-50 shadow-sm"
-                                    : "bg-porcelain-200 text-carbon-black-700 hover:bg-porcelain-300"
-                                }`}
-                            onClick={() => switchLocale("fa")}
-                        >
-                            [translate:فارسی]
-                        </button>
+
+                    <div className="mt-4 flex flex-col items-center gap-3 w-full">
+                        <GlassToggle
+                            value={darkMode ? "dark" : "light"}
+                            onChange={(key) => setDarkMode(key === "dark")}
+                            options={[
+                                {
+                                    key: "light",
+                                    label: (
+                                        <>
+                                            <svg
+                                                className="h-5 w-5"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                            >
+                                                <circle cx="12" cy="12" r="4" />
+                                                <path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5.64 5.64 4.22 4.22M19.78 19.78l-1.42-1.42M5.64 18.36 4.22 19.78M19.78 4.22l-1.42 1.42" />
+                                            </svg>
+                                            <span>Light</span>
+                                        </>
+                                    ),
+                                },
+                                {
+                                    key: "dark",
+                                    label: (
+                                        <>
+                                            <svg
+                                                className="h-5 w-5"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                            >
+                                                <path d="M21 12.79A9 9 0 0 1 12.21 3 7 7 0 1 0 21 12.79z" />
+                                            </svg>
+                                            <span>Dark</span>
+                                        </>
+                                    ),
+                                },
+                            ]}
+                            className="w-full max-w-[220px]"
+                        />
+                        <GlassToggle
+                            value={locale}
+                            onChange={(key) =>
+                                key === "en" || key === "fa" ? switchLocale(key as Locale) : undefined
+                            }
+                            options={[
+                                { key: "en", label: "EN" },
+                                { key: "fa", label: "FA" },
+                            ]}
+                            className="w-full max-w-[160px]"
+                        />
                     </div>
                 </div>
             </div>
-        </header>
+
+            <div className="hidden sm:block">
+                <Sidebar
+                    open={open}
+                    onClose={() => setOpen(false)}
+                    navItems={navItems}
+                    onNavClick={handleNav}
+                    locale={locale}
+                    onLocaleChange={(target) => switchLocale(target as Locale)}
+                    darkMode={darkMode}
+                    onDarkModeChange={setDarkMode}
+                />
+            </div>
+        </>
     );
 }
