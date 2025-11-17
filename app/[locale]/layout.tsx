@@ -45,8 +45,17 @@ export default async function LocaleLayout({
 
     return (
         <html lang={locale} dir={dir}>
-            <body className="main-container">
-                {/* فیلتر Liquid Glass برای دکمه‌ها */}
+            <head>
+                <link
+                    rel="stylesheet"
+                    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+                />
+                <link
+                    rel="stylesheet"
+                    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+                />
+            </head>
+            <body className={`main-container ${locale === "fa" ? "font-fa" : "font-en"}`}>
                 <svg width="0" height="0" style={{ position: "absolute" }}>
                     <filter id="btn-glass">
                         <feTurbulence
