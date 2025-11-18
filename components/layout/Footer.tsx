@@ -1,4 +1,5 @@
 // components/layout/Footer.tsx
+import Image from "next/image";
 import { Locale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
 import ContactInfo from "../sections/ContactInfo";
@@ -16,10 +17,14 @@ export default function Footer({ locale }: Props) {
                 <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                     <div className="sm:col-span-2 lg:col-span-1 space-y-3">
                         <div className="flex items-center gap-2">
-                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-beige-500 text-xs font-bold text-porcelain-50">
-                                D
-                            </div>
-                            <span className="text-lg font-semibold">Datapd</span>
+                            <Image
+                                src="/images/datapd-gold-square-text.webp"
+                                alt="Datapd Logo"
+                                width={140}
+                                height={40}
+                                className="h-20 w-auto object-contain"
+                                priority
+                            />
                         </div>
                         <p className="text-xs leading-relaxed text-carbon-black-300 max-w-xs">
                             {m.footer.aboutText}

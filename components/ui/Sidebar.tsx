@@ -53,10 +53,12 @@ export default function Sidebar({
                 onClick={onClose}
             />
             <aside
-                className={`fixed top-[73px] bottom-0 ${sideClass} w-72 bg-[rgba(245,245,239,0.95)] backdrop-blur-lg border-[rgba(0,0,0,0.06)] p-6 z-50 flex flex-col shadow-xl transform transition-transform duration-300 ease-out ${translateClass}`}
+                className={`fixed top-[97px] bottom-0 ${sideClass} w-72 bg-[rgba(245,245,239,0.95)] backdrop-blur-lg border-[rgba(0,0,0,0.06)] p-6 z-50 flex flex-col shadow-xl transform transition-transform duration-300 ease-out ${translateClass}`}
                 onClick={(e) => e.stopPropagation()}
             >
-                <nav className={`flex flex-col gap-4 flex-grow overflow-y-auto ${textAlign}`}>
+                <nav
+                    className={`flex flex-col gap-4 flex-grow overflow-y-auto ${textAlign}`}
+                >
                     {navItems.map((item) => (
                         <Button
                             key={item.id}
