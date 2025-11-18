@@ -1,6 +1,7 @@
 // components/layout/Header.tsx
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Locale } from "../../lib/i18n";
 import Button from "../ui/Button";
@@ -65,56 +66,101 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
         window.location.href = next;
     };
 
-    // hamburger: LTR left, RTL right
-    const burgerContainer = isRTL
-        ? "absolute right-4 top-1/2 -translate-y-1/2 lg:hidden"
-        : "absolute left-4 top-1/2 -translate-y-1/2 lg:hidden";
-
-    // logo: center on small, hard left on desktop (both RTL/LTR)
-    const logoContainer =
-        "flex flex-1 lg:flex-none items-center gap-4 justify-center lg:justify-start";
-
-    const rightCluster = isRTL
-        ? "hidden lg:flex items-center justify-end gap-5"
-        : "hidden lg:flex items-center justify-end gap-5";
+    const rightCluster = "hidden lg:flex items-center justify-end gap-5";
 
     return (
         <>
             <header className="fixed inset-x-0 top-0 z-50 bg-[rgba(245,245,239,0.9)] backdrop-blur-xl border-b border-[rgba(0,0,0,0.06)]">
                 <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-4 gap-4">
-                    <div className={burgerContainer}>
-                        <button
-                            className="p-3 cursor-pointer"
-                            onClick={() => setOpen((v) => !v)}
-                            aria-label="Toggle menu"
-                        >
-                            <svg
-                                className="w-7 h-7"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d={
-                                        open
-                                            ? "M6 18L18 6M6 6l12 12"
-                                            : "M4 6h16M4 12h16M4 18h16"
-                                    }
-                                />
-                            </svg>
-                        </button>
+                    <div className="flex w-full items-center justify-between lg:hidden">
+                        {isRTL ? (
+                            <>
+                                {/* hamburger left in RTL */}
+                                <button
+                                    className="p-3 cursor-pointer"
+                                    onClick={() => setOpen((v) => !v)}
+                                    aria-label="Toggle menu"
+                                >
+                                    <svg
+                                        className="w-7 h-7"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d={
+                                                open
+                                                    ? "M6 18L18 6M6 6l12 12"
+                                                    : "M4 6h16M4 12h16M4 18h16"
+                                            }
+                                        />
+                                    </svg>
+                                </button>
+                                {/* logo right in RTL */}
+                                <div className="flex flex-1 justify-end">
+                                    <Image
+                                        src="/images/datapd-gold-square-text.webp"
+                                        alt="Datapd Logo Gold Square Text"
+                                        width={180}
+                                        height={60}
+                                        className="h-16 w-auto object-contain"
+                                        priority
+                                    />
+                                </div>
+                            </>
+                        ) : (
+                            <>
+                                {/* hamburger left in LTR */}
+                                <button
+                                    className="p-3 cursor-pointer"
+                                    onClick={() => setOpen((v) => !v)}
+                                    aria-label="Toggle menu"
+                                >
+                                    <svg
+                                        className="w-7 h-7"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d={
+                                                open
+                                                    ? "M6 18L18 6M6 6l12 12"
+                                                    : "M4 6h16M4 12h16M4 18h16"
+                                            }
+                                        />
+                                    </svg>
+                                </button>
+                                {/* logo right in LTR */}
+                                <div className="flex flex-1 justify-end">
+                                    <Image
+                                        src="/images/datapd-gold-square-text.webp"
+                                        alt="Datapd Logo Gold Square Text"
+                                        width={180}
+                                        height={60}
+                                        className="h-16 w-auto object-contain"
+                                        priority
+                                    />
+                                </div>
+                            </>
+                        )}
                     </div>
 
-                    <div className={logoContainer}>
-                        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[var(--color-beige-500)] to-[var(--color-beige-600)] flex items-center justify-center text-base font-bold text-[var(--color-porcelain-50)] shadow-md">
-                            D
-                        </div>
-                        <span className="text-lg md:text-2xl font-semibold text-[var(--color-carbon-black-900)]">
-                            Datapd
-                        </span>
+                    <div className="hidden lg:flex lg:flex-1 lg:items-center lg:gap-4 lg:justify-start">
+                        <Image
+                            src="/images/datapd-gold-square-text.webp"
+                            alt="Datapd Logo Gold Square Text"
+                            width={180}
+                            height={60}
+                            className="h-16 w-auto object-contain"
+                            priority
+                        />
                     </div>
 
                     <nav className="hidden lg:flex items-center gap-5 text-base absolute left-1/2 -translate-x-1/2">
@@ -167,7 +213,9 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
                         <GlassToggle
                             value={locale}
                             onChange={(key) =>
-                                key === "en" || key === "fa" ? switchLocale(key as Locale) : undefined
+                                key === "en" || key === "fa"
+                                    ? switchLocale(key as Locale)
+                                    : undefined
                             }
                             options={[
                                 { key: "en", label: "EN" },
@@ -178,9 +226,8 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
                 </div>
             </header>
 
-            {/* mobile dropdown under header */}
             <div
-                className={`fixed inset-x-0 top-[72px] z-40 bg-[rgba(245,245,239,0.95)] backdrop-blur-lg border-t border-[rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden ${open ? "max-h-[80vh] py-4" : "max-h-0 py-0"
+                className={`fixed inset-x-0 top-[97px] z-40 bg-[rgba(245,245,239,0.95)] backdrop-blur-lg border-t border-[rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden ${open ? "max-h-[80vh] py-4" : "max-h-0 py-0"
                     } sm:hidden`}
             >
                 <div
@@ -243,7 +290,9 @@ export default function Header({ locale, navItems, onNavClick }: HeaderProps) {
                         <GlassToggle
                             value={locale}
                             onChange={(key) =>
-                                key === "en" || key === "fa" ? switchLocale(key as Locale) : undefined
+                                key === "en" || key === "fa"
+                                    ? switchLocale(key as Locale)
+                                    : undefined
                             }
                             options={[
                                 { key: "en", label: "EN" },
