@@ -1,6 +1,5 @@
-// file: app/[locale]/page.tsx
+//app/[locale]/page.tsx
 "use client";
-
 import { use, useCallback, useEffect, useState } from "react";
 import { Locale, isLocale, defaultLocale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
@@ -17,6 +16,7 @@ import FaqSection from "../../components/sections/Faq";
 import ContactSection from "../../components/sections/Contact";
 import BackToTop from "../../components/ui/BacktoTop";
 import Loader from "../../components/ui/Loader";
+import RevealSection from "../../components/ui/RevealSection";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -65,31 +65,49 @@ export default function LocalePage({ params }: PageProps) {
       <Header locale={locale} navItems={navItems} onNavClick={handleNavClick} />
       <main className="pt-20">
         <section id="home">
-          <Hero locale={locale} />
+          <RevealSection effect="slide-up">
+            <Hero locale={locale} />
+          </RevealSection>
         </section>
         <section id="trusted">
-          <TrustedBy locale={locale} />
+          <RevealSection effect="fade">
+            <TrustedBy locale={locale} />
+          </RevealSection>
         </section>
         <section id="services">
-          <Steps locale={locale} />
+          <RevealSection effect="slide-up">
+            <Steps locale={locale} />
+          </RevealSection>
         </section>
         <section id="features">
-          <FeaturesSection locale={locale} />
+          <RevealSection>
+            <FeaturesSection locale={locale} />
+          </RevealSection>
         </section>
         <section id="pricing">
-          <PricingSection locale={locale} />
+          <RevealSection effect="slide-up">
+            <PricingSection locale={locale} />
+          </RevealSection>
         </section>
         <section id="testimonials">
-          <TestimonialsSection locale={locale} />
+          <RevealSection>
+            <TestimonialsSection locale={locale} />
+          </RevealSection>
         </section>
         <section id="blog">
-          <BlogSection locale={locale} />
+          <RevealSection effect="slide-up">
+            <BlogSection locale={locale} />
+          </RevealSection>
         </section>
         <section id="faq">
-          <FaqSection locale={locale} />
+          <RevealSection>
+            <FaqSection locale={locale} />
+          </RevealSection>
         </section>
         <section id="contact">
-          <ContactSection locale={locale} />
+          <RevealSection effect="slide-up">
+            <ContactSection locale={locale} />
+          </RevealSection>
         </section>
       </main>
       <Footer locale={locale} />
