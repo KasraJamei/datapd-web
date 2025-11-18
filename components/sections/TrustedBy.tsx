@@ -1,4 +1,3 @@
-// components/sections/TrustedBy.tsx
 import { Locale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
 
@@ -27,13 +26,11 @@ export default function TrustedBy({ locale }: Props) {
                     {m.trustedBy.kicker}
                 </p>
 
-                {/* start of trusted-by slider */}
                 <div className="relative mt-10 overflow-hidden">
-                    {/* gradient masks left/right */}
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-porcelain-50 to-transparent" />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-porcelain-50 to-transparent" />
+                    {/* gradient masks left/right - hidden on dark */}
+                    <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-porcelain-50 to-transparent dark:hidden" />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-porcelain-50 to-transparent dark:hidden" />
 
-                    {/* auto-scrolling row */}
                     <div className="flex gap-10 whitespace-nowrap animate-[trusted-scroll-mobile_18s_linear_infinite] sm:animate-[trusted-scroll_25s_linear_infinite]">
                         {[...logos, ...logos].map((logo, idx) => (
                             <span
@@ -45,7 +42,6 @@ export default function TrustedBy({ locale }: Props) {
                         ))}
                     </div>
                 </div>
-                {/* end of trusted-by slider */}
             </div>
         </section>
     );
