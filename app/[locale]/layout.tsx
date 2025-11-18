@@ -35,10 +35,7 @@ export async function generateMetadata({
     };
 }
 
-export default async function LocaleLayout({
-    children,
-    params,
-}: LayoutProps) {
+export default async function LocaleLayout({ children, params }: LayoutProps) {
     const { locale: rawLocale } = await params;
     const locale: Locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
     const dir = locale === "fa" ? "rtl" : "ltr";
@@ -46,14 +43,7 @@ export default async function LocaleLayout({
     return (
         <html lang={locale} dir={dir}>
             <head>
-                <link
-                    rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap"
-                />
-                <link
-                    rel="stylesheet"
-                    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-                />
+                {/* no Google Fonts links; all fonts loaded locally via @font-face */}
             </head>
             <body className={`main-container ${locale === "fa" ? "font-fa" : "font-en"}`}>
                 <svg width="0" height="0" style={{ position: "absolute" }}>
