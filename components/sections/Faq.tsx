@@ -5,9 +5,7 @@ import { useState } from "react";
 import { Locale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
 
-type Props = {
-    locale: Locale;
-};
+type Props = { locale: Locale };
 
 export default function FaqSection({ locale }: Props) {
     const m = getMessages(locale);
@@ -17,10 +15,8 @@ export default function FaqSection({ locale }: Props) {
         <section className="bg-porcelain-50">
             <div className="mx-auto max-w-4xl px-4 py-24">
                 <div className="text-center">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-beige-600">
-                        {m.faq.kicker}
-                    </p>
-                    <h2 className="mt-4 text-3xl font-bold text-carbon-black-900 sm:text-4xl">
+                    <p className="section-kicker">{m.faq.kicker}</p>
+                    <h2 className="mt-4 text-3xl font-bold text-text-primary sm:text-4xl">
                         {m.faq.title}
                     </h2>
                 </div>
@@ -34,7 +30,7 @@ export default function FaqSection({ locale }: Props) {
                                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
                                 className="flex w-full items-center justify-between p-6 text-left transition-colors hover:bg-porcelain-100"
                             >
-                                <span className="text-base font-semibold text-carbon-black-900">
+                                <span className="text-base font-semibold text-text-primary">
                                     {faq.question}
                                 </span>
                                 <svg
@@ -57,7 +53,7 @@ export default function FaqSection({ locale }: Props) {
                                     }`}
                             >
                                 <div className="border-t border-porcelain-200 px-6 pb-6 pt-4">
-                                    <p className="text-sm leading-relaxed text-carbon-black-600">
+                                    <p className="text-sm leading-relaxed text-text-secondary">
                                         {faq.answer}
                                     </p>
                                 </div>
