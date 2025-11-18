@@ -427,16 +427,23 @@
         @apply mt-4 max-w-2xl text-base leading-relaxed text-text-secondary;
     }
 
+    /* === Buttons === */
+
     .btn {
-        @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold border transition-all duration-300 cursor-pointer;
+        @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold border transition-all duration-200 cursor-pointer;
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-beige-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background-50;
     }
 
     .btn-primary {
-        @apply bg-gradient-to-br from-lime-500 to-lime-600 border-lime-600 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 active:scale-95;
+        @apply bg-beige-500 border-beige-600 text-porcelain-50 shadow-md;
+        @apply hover:bg-beige-600 hover:border-beige-700 hover:shadow-lg;
+        @apply active:bg-beige-700 active:border-beige-800 active:shadow-sm;
     }
 
     .btn-outline {
-        @apply bg-transparent border-neutral-300 text-neutral-900 hover:bg-neutral-100 hover:border-lime-500;
+        @apply bg-transparent border-carbon-black-300 text-carbon-black-900;
+        @apply hover:bg-porcelain-100 hover:border-beige-500 hover:text-carbon-black-900;
+        @apply active:bg-porcelain-200 active:border-beige-600;
     }
 
     .btn-glass {

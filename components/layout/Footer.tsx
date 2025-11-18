@@ -1,6 +1,7 @@
 // components/layout/Footer.tsx
 import { Locale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
+import ContactInfo from "../sections/ContactInfo";
 
 type Props = {
     locale: Locale;
@@ -11,42 +12,78 @@ export default function Footer({ locale }: Props) {
 
     return (
         <footer className="bg-carbon-black-900 text-porcelain-100">
-            <div className="mx-auto max-w-6xl px-4 py-12 grid gap-10 md:grid-cols-4">
-                <div className="max-w-xs space-y-3">
-                    <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-beige-500 text-xs font-bold text-porcelain-50">
-                            D
+            <div className="mx-auto max-w-6xl px-4 py-12">
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="sm:col-span-2 lg:col-span-1 space-y-3">
+                        <div className="flex items-center gap-2">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-beige-500 text-xs font-bold text-porcelain-50">
+                                D
+                            </div>
+                            <span className="text-lg font-semibold">Datapd</span>
                         </div>
-                        <span className="text-lg font-semibold">Datapd</span>
+                        <p className="text-xs leading-relaxed text-carbon-black-300 max-w-xs">
+                            {m.footer.aboutText}
+                        </p>
                     </div>
-                    <p className="text-xs text-carbon-black-300">{m.footer.aboutText}</p>
+
+                    <div className="space-y-2 text-xs">
+                        <p className="mb-2 text-sm font-semibold text-porcelain-100">
+                            Company
+                        </p>
+                        {m.footer.company.map((item) => (
+                            <p
+                                key={item}
+                                className="text-carbon-black-300 hover:text-porcelain-200 transition-colors cursor-pointer"
+                            >
+                                {item}
+                            </p>
+                        ))}
+                    </div>
+
+                    <div className="space-y-2 text-xs">
+                        <p className="mb-2 text-sm font-semibold text-porcelain-100">
+                            Product
+                        </p>
+                        {m.footer.product.map((item) => (
+                            <p
+                                key={item}
+                                className="text-carbon-black-300 hover:text-porcelain-200 transition-colors cursor-pointer"
+                            >
+                                {item}
+                            </p>
+                        ))}
+                    </div>
+
+                    <div className="space-y-2 text-xs">
+                        <p className="mb-2 text-sm font-semibold text-porcelain-100">
+                            Important links
+                        </p>
+                        {m.footer.important.map((item) => (
+                            <p
+                                key={item}
+                                className="text-carbon-black-300 hover:text-porcelain-200 transition-colors cursor-pointer"
+                            >
+                                {item}
+                            </p>
+                        ))}
+                    </div>
                 </div>
 
-                <div className="space-y-1 text-xs">
-                    <p className="mb-1 text-[13px] font-semibold">Company</p>
-                    {m.footer.company.map((item) => (
-                        <p key={item}>{item}</p>
-                    ))}
-                </div>
-
-                <div className="space-y-1 text-xs">
-                    <p className="mb-1 text-[13px] font-semibold">Product</p>
-                    {m.footer.product.map((item) => (
-                        <p key={item}>{item}</p>
-                    ))}
-                </div>
-
-                <div className="space-y-1 text-xs">
-                    <p className="mb-1 text-[13px] font-semibold">Important links</p>
-                    {m.footer.important.map((item) => (
-                        <p key={item}>{item}</p>
-                    ))}
+                <div className="mt-10 block md:hidden">
+                    <ContactInfo
+                        address={m.contact.address}
+                        email={m.contact.email}
+                        phone={m.contact.phone}
+                    />
                 </div>
             </div>
+
             <div className="border-t border-carbon-black-800">
-                <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3 text-[11px] text-carbon-black-400">
-                    <span>{m.footer.bottomLeft}</span>
-                    <span>{m.footer.bottomRight}</span>
+                <div className="mx-auto max-w-6xl px-4 py-4">
+                    <div className="flex flex-col gap-2 text-center text-xs text-carbon-black-400 sm:flex-row sm:justify-between sm:text-left">
+                        <span>{m.footer.bottomLeft}</span>
+                        <span>{m.footer.bottomRight}</span>
+                    </div>
                 </div>
             </div>
         </footer>
