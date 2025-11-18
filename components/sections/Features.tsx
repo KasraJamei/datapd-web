@@ -12,15 +12,16 @@ export default function FeaturesSection({ locale }: Props) {
         <section className="bg-carbon-black-900 text-porcelain-50">
             <div className="mx-auto max-w-6xl px-4 py-24">
                 <div className="grid items-center gap-12 lg:grid-cols-2">
-                    <div>
+                    {/* left column centered */}
+                    <div className="flex flex-col items-center text-center">
                         <p className="text-xs font-semibold uppercase tracking-widest text-beige-400">
                             {m.features.kicker}
                         </p>
                         <h2 className="mt-4 text-3xl font-bold sm:text-4xl">{m.features.title}</h2>
-                        <p className="mt-6 text-base leading-relaxed text-porcelain-300">
+                        <p className="mt-6 text-base leading-relaxed text-porcelain-300 max-w-xl">
                             {m.features.description}
                         </p>
-                        <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+                        <div className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
                             <Button
                                 variant="primary"
                                 className="min-w-[160px] px-6 py-3 text-base font-bold"
@@ -35,6 +36,8 @@ export default function FeaturesSection({ locale }: Props) {
                             </Button>
                         </div>
                     </div>
+
+                    {/* right column – card stays as is */}
                     <div className="relative">
                         <div className="aspect-4/3 rounded-2xl bg-linear-to-br from-carbon-black-800 to-onyx-800 shadow-2xl overflow-hidden border border-carbon-black-700">
                             <div className="absolute inset-0 bg-[url('/dashboard-mock.svg')] bg-cover bg-center opacity-30" />
@@ -62,9 +65,9 @@ export default function FeaturesSection({ locale }: Props) {
                             </div>
                         </div>
                     </div>
+                    {/* end right column */}
                 </div>
             </div>
         </section>
     );
 }
-
