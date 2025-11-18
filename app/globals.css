@@ -85,24 +85,298 @@
         min-height: 100vh;
         background-color: var(--color-background-50);
         color: var(--color-text-primary);
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-            sans-serif;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    /* Persian body font (Vazirmatn از CDN در layout) */
     body.font-fa {
-        font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont,
-            "Segoe UI", sans-serif;
+        font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    /* English body font (Inter از CDN در layout) */
     body.font-en {
-        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-            "Segoe UI", sans-serif;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html.dark body {
+        background-color: var(--color-carbon-black-900) !important;
+        color: var(--color-porcelain-100) !important;
+    }
+
+    html.dark header {
+        background-color: rgba(24, 27, 26, 0.9) !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    html.dark main {
+        background-color: var(--color-carbon-black-900) !important;
+    }
+
+    html.dark section {
+        background-color: var(--color-carbon-black-900) !important;
+    }
+
+    html.dark aside {
+        background-color: rgba(24, 27, 26, 0.98) !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    html.dark aside .bg-\[rgba\(245\,245\,239\,0\.95\)\] {
+        background-color: rgba(24, 27, 26, 0.98) !important;
+    }
+
+    html.dark aside .border-\[rgba\(0\,0\,0\,0\.06\)\] {
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    html.dark .bg-\[rgba\(245\,245\,239\,0\.95\)\] {
+        background-color: rgba(24, 27, 26, 0.95) !important;
+    }
+
+    html.dark .border-\[rgba\(0\,0\,0\,0\.06\)\] {
+        border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    html.dark h1,
+    html.dark h2,
+    html.dark h3,
+    html.dark h4,
+    html.dark h5,
+    html.dark h6 {
+        color: var(--color-porcelain-50) !important;
+    }
+
+    html.dark p {
+        color: var(--color-carbon-black-200) !important;
+    }
+
+    html.dark span {
+        color: var(--color-carbon-black-200) !important;
+    }
+
+    html.dark label {
+        color: var(--color-porcelain-200) !important;
+    }
+
+    html.dark input,
+    html.dark textarea {
+        background-color: rgba(24, 27, 26, 0.5) !important;
+        border-color: var(--color-carbon-black-600) !important;
+        color: var(--color-porcelain-100) !important;
+    }
+
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+        color: var(--color-porcelain-500) !important;
+    }
+
+    html.dark .card {
+        background-color: var(--color-carbon-black-800) !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+        color: var(--color-porcelain-50) !important;
+    }
+
+    html.dark .card:hover {
+        background-color: var(--color-carbon-black-700) !important;
+        border-color: rgba(255, 255, 255, 0.16) !important;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6) !important;
+    }
+
+    html.dark .card-muted {
+        background-color: var(--color-carbon-black-850) !important;
+    }
+
+    html.dark .btn-glass {
+        color: var(--color-porcelain-100) !important;
+    }
+
+    html.dark .btn-glass::before {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)) !important;
+        box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+            inset 0 -1px 0 0 rgba(0, 0, 0, 0.2) !important;
+    }
+
+    html.dark .btn-glass:hover {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    html.dark .btn-outline {
+        border-color: rgba(255, 255, 255, 0.15) !important;
+        color: var(--color-porcelain-100) !important;
+        background-color: transparent !important;
+    }
+
+    html.dark .btn-outline:hover {
+        background-color: rgba(175, 180, 75, 0.15) !important;
+        border-color: var(--color-beige-500) !important;
+    }
+
+    html.dark .backtotop-icon-light {
+        color: var(--color-porcelain-50) !important;
+    }
+
+    html.dark .backtotop-icon-dark {
+        color: var(--color-carbon-black-900) !important;
+    }
+
+    html.dark .loader-text {
+        color: var(--color-porcelain-100) !important;
+    }
+
+    html.dark footer {
+        background-color: var(--color-carbon-black-950) !important;
+        border-color: rgba(255, 255, 255, 0.05) !important;
+        color: var(--color-porcelain-100) !important;
+    }
+
+    html.dark svg {
+        color: inherit !important;
+    }
+
+    html.dark .text-beige-600,
+    html.dark .text-beige-400,
+    html.dark [class*="text-beige"] {
+        color: var(--color-beige-400) !important;
+    }
+
+    html.dark .text-carbon-black-900,
+    html.dark .text-carbon-black-700,
+    html.dark .text-carbon-black-600,
+    html.dark [class*="text-carbon-black-9"],
+    html.dark [class*="text-carbon-black-7"],
+    html.dark [class*="text-carbon-black-6"] {
+        color: var(--color-carbon-black-200) !important;
+    }
+
+    html.dark .text-carbon-black-500,
+    html.dark .text-carbon-black-400,
+    html.dark [class*="text-carbon-black-5"],
+    html.dark [class*="text-carbon-black-4"] {
+        color: var(--color-carbon-black-300) !important;
+    }
+
+    html.dark .text-porcelain-300,
+    html.dark .text-porcelain-400 {
+        color: var(--color-porcelain-300) !important;
+    }
+
+    html.dark .text-porcelain-200 {
+        color: var(--color-porcelain-200) !important;
+    }
+
+    html.dark .text-porcelain-100 {
+        color: var(--color-porcelain-100) !important;
+    }
+
+    html.dark .text-porcelain-50 {
+        color: var(--color-porcelain-50) !important;
+    }
+
+    html.dark .text-text-primary {
+        color: var(--color-porcelain-100) !important;
+    }
+
+    html.dark .text-text-secondary {
+        color: var(--color-carbon-black-300) !important;
+    }
+
+    html.dark .text-primary-main {
+        color: var(--color-beige-400) !important;
+    }
+
+    html.dark .bg-background-50 {
+        background-color: var(--color-carbon-black-900) !important;
+    }
+
+    html.dark .bg-primary-main {
+        background-color: var(--color-beige-500) !important;
+    }
+
+    html.dark .bg-primary-container {
+        background-color: rgba(129, 144, 111, 0.2) !important;
+    }
+
+    html.dark .bg-porcelain-50,
+    html.dark .bg-porcelain-100 {
+        background-color: var(--color-carbon-black-900) !important;
+    }
+
+    html.dark .bg-porcelain-200 {
+        background-color: var(--color-carbon-black-800) !important;
+    }
+
+    html.dark .border-porcelain-200,
+    html.dark .border-porcelain-300 {
+        border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    html.dark .bg-linear-to-br,
+    html.dark .bg-linear-to-b,
+    html.dark .bg-linear-to-r,
+    html.dark [class*="bg-linear"] {
+        background: var(--color-carbon-black-900) !important;
+    }
+
+    html.dark .bg-beige-100 {
+        background-color: rgba(175, 180, 75, 0.15) !important;
+    }
+
+    html.dark .bg-beige-500\/20 {
+        background-color: rgba(175, 180, 75, 0.25) !important;
+    }
+
+    html.dark .hover\:bg-porcelain-100:hover {
+        background-color: var(--color-carbon-black-800) !important;
+    }
+
+    html.dark .hover\:border-beige-400:hover,
+    html.dark .hover\:border-beige-500:hover {
+        border-color: var(--color-beige-500) !important;
+    }
+
+    html.dark .group:hover .group-hover\:text-beige-600 {
+        color: var(--color-beige-400) !important;
+    }
+
+    html.dark .bg-carbon-black-800\/50,
+    html.dark .bg-carbon-black-900\/50 {
+        background-color: rgba(24, 27, 26, 0.7) !important;
+    }
+
+    html.dark .border-carbon-black-600,
+    html.dark .border-carbon-black-700 {
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    html.dark .opacity-60,
+    html.dark .opacity-70 {
+        opacity: 0.8 !important;
+    }
+
+    html.dark .hover\:opacity-100:hover {
+        opacity: 1 !important;
+    }
+
+    html.dark .section-kicker {
+        color: var(--color-beige-400) !important;
+    }
+
+    html.dark .section-description {
+        color: var(--color-carbon-black-300) !important;
+    }
+
+    html.dark .bg-black\/30 {
+        background-color: rgba(0, 0, 0, 0.7) !important;
     }
 }
 
 @layer components {
+    .section-kicker {
+        @apply text-xs font-semibold uppercase tracking-widest text-beige-600;
+    }
+
+    .section-description {
+        @apply mt-4 max-w-2xl text-base leading-relaxed text-text-secondary;
+    }
+
     .btn {
         @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold border transition-all duration-300 cursor-pointer;
     }
@@ -129,10 +403,7 @@
         color: var(--color-carbon-black-900);
         background: transparent;
         isolation: isolate;
-        transition:
-            transform 180ms ease,
-            box-shadow 180ms ease,
-            background-color 180ms ease;
+        transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
     }
 
     .btn-glass::before {
@@ -140,13 +411,9 @@
         position: absolute;
         inset: 0;
         border-radius: inherit;
-        box-shadow:
-            inset 2px 2px 0px -2px rgba(255, 255, 255, 0.85),
-            inset 0 0 4px 1px rgba(255, 255, 255, 0.7);
-        background:
-            radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.75), transparent 55%),
-            radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.4), transparent 55%),
-            rgba(240, 240, 240, 0.32);
+        box-shadow: inset 2px 2px 0px -2px rgba(255, 255, 255, 0.85), inset 0 0 4px 1px rgba(255, 255, 255, 0.7);
+        background: radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.75), transparent 55%),
+            radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.4), transparent 55%), rgba(240, 240, 240, 0.32);
         z-index: 0;
     }
 
@@ -197,11 +464,7 @@
         background-color: rgba(255, 255, 255, 0.94);
         padding: 1.5rem;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
-        transition:
-            transform 200ms ease,
-            box-shadow 200ms ease,
-            border-color 200ms ease,
-            background-color 200ms ease;
+        transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
     }
 
     .card-muted {
@@ -221,11 +484,9 @@
         background-color: rgba(255, 255, 255, 0.98);
     }
 
-    /* Loader components */
     .loader-text {
         margin-top: 1rem;
         font-size: 1.1rem;
-        /* بزرگ‌تر از 0.9rem */
         color: var(--color-text-secondary);
         text-align: center;
     }
@@ -239,7 +500,6 @@
         align-items: center;
         justify-content: center;
         min-height: 60vh;
-        /* فضای بیشتر برای لودینگ */
     }
 
     .container_SevMini {
@@ -249,19 +509,16 @@
         flex-direction: column;
     }
 
-    /* آیکون روح زیر، کمی بزرگ‌تر و پایین‌تر */
     .Ghost {
         transform: translate(0px, -35px) scale(1.4);
         z-index: -1;
         animation: loader-opacidad 4s infinite ease-in-out;
     }
 
-    /* آیکون اصلی، بزرگ‌تر با اسکیل */
     .SevMini {
         animation: loader-rebote 4s infinite ease-in-out;
         transform-origin: center;
         scale: 1.6;
-        /* 1.6 برابر سایز فعلی */
     }
 
     #strobe_led1 {
@@ -304,7 +561,6 @@
     }
 }
 
-/* Loader keyframes (outside layers برای جلوگیری از مشکلات Tailwind) */
 @keyframes loader-opacidad {
     0% {
         opacity: 1;
