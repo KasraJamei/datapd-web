@@ -1,4 +1,4 @@
-/* file: styles/globals.css */
+/* ====== start of theme colors and variables ====== */
 
 @import "tailwindcss";
 
@@ -69,6 +69,11 @@
     --color-primary-main: var(--color-beige-500);
     --color-primary-container: var(--color-palm-leaf-100);
 }
+
+/* ====== end of theme colors and variables ====== */
+
+
+/* ====== start of base styles ====== */
 
 @layer base {
     * {
@@ -245,8 +250,8 @@
 
     html.dark .text-carbon-black-500,
     html.dark .text-carbon-black-400,
-    html.dark [class*="text-carbon-black-5"],
-    html.dark [class*="text-carbon-black-4"] {
+    html.dark .text-carbon-black-4,
+    html.dark [class*="text-carbon-black-5"] {
         color: var(--color-carbon-black-300) !important;
     }
 
@@ -370,6 +375,11 @@
         border-color: var(--color-beige-400) !important;
     }
 }
+
+/* ====== end of base styles ====== */
+
+
+/* ====== start of components styles ====== */
 
 @layer components {
     .section-kicker {
@@ -539,6 +549,11 @@
     }
 }
 
+/* ====== end of components styles ====== */
+
+
+/* ====== start of loader spinner styles and animations ====== */
+
 @keyframes loader-opacidad {
     0% {
         opacity: 1;
@@ -614,7 +629,6 @@
     }
 }
 
-/* Loader spinner styles */
 .loader {
     position: relative;
     width: 120px;
@@ -701,7 +715,35 @@ html.dark .loader-text {
     color: #A1887F !important;
 }
 
-/* Make 'Datapd' text bold in loader */
 .loader-text .loader-brand {
     font-weight: 700;
 }
+
+/* ====== end of loader spinner styles and animations ====== */
+
+
+/* ====== start of trusted-by slider keyframes ====== */
+
+/* ====== start of trusted-by slider keyframes ====== */
+
+@keyframes trusted-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes trusted-scroll-mobile {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-200%);
+    }
+}
+
+/* ====== end of trusted-by slider keyframes ====== */
