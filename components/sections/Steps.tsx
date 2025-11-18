@@ -3,9 +3,7 @@ import { Locale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
 import Card from "../ui/Card";
 
-type Props = {
-    locale: Locale;
-};
+type Props = { locale: Locale };
 
 export default function Steps({ locale }: Props) {
     const m = getMessages(locale);
@@ -26,13 +24,9 @@ export default function Steps({ locale }: Props) {
         <section className="bg-porcelain-100">
             <div className="mx-auto max-w-6xl px-4 py-20">
                 <div className="text-center">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-beige-600">
-                        {m.steps.kicker}
-                    </p>
-                    <h2 className="mt-4 text-3xl font-bold text-carbon-black-900 sm:text-4xl">
-                        {m.steps.title}
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-base text-carbon-black-600">
+                    <p className="section-kicker">{m.steps.kicker}</p>
+                    <h2 className="mt-4 text-3xl font-bold text-text-primary sm:text-4xl">{m.steps.title}</h2>
+                    <p className="mx-auto mt-4 max-w-2xl text-base text-text-secondary">
                         {m.steps.description}
                     </p>
                 </div>
@@ -44,10 +38,10 @@ export default function Steps({ locale }: Props) {
                                 <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-linear-to-br from-beige-500 to-beige-600 text-porcelain-50 shadow-lg">
                                     {icons[idx]}
                                 </div>
-                                <h3 className="mt-6 text-xl font-semibold text-carbon-black-900">
+                                <h3 className="mt-6 text-xl font-semibold text-text-primary">
                                     {step.label}. {step.title}
                                 </h3>
-                                <p className="mt-3 text-sm text-carbon-black-600 leading-relaxed">
+                                <p className="mt-3 text-sm text-text-secondary leading-relaxed">
                                     {step.description}
                                 </p>
                             </div>

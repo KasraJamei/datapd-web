@@ -3,9 +3,7 @@ import { Locale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
 import Button from "../ui/Button";
 
-type Props = {
-    locale: Locale;
-};
+type Props = { locale: Locale };
 
 export default function FeaturesSection({ locale }: Props) {
     const m = getMessages(locale);
@@ -18,15 +16,23 @@ export default function FeaturesSection({ locale }: Props) {
                         <p className="text-xs font-semibold uppercase tracking-widest text-beige-400">
                             {m.features.kicker}
                         </p>
-                        <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-                            {m.features.title}
-                        </h2>
+                        <h2 className="mt-4 text-3xl font-bold sm:text-4xl">{m.features.title}</h2>
                         <p className="mt-6 text-base leading-relaxed text-porcelain-300">
                             {m.features.description}
                         </p>
-                        <div className="mt-8 flex flex-wrap gap-4">
-                            <Button>{m.features.ctaPrimary}</Button>
-                            <Button variant="outline">{m.features.ctaSecondary}</Button>
+                        <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
+                            <Button
+                                variant="primary"
+                                className="min-w-[160px] px-6 py-3 text-base font-bold"
+                            >
+                                {m.features.ctaPrimary}
+                            </Button>
+                            <Button
+                                variant="primary"
+                                className="min-w-[140px] px-6 py-3 text-base"
+                            >
+                                {m.features.ctaSecondary}
+                            </Button>
                         </div>
                     </div>
                     <div className="relative">
@@ -61,3 +67,4 @@ export default function FeaturesSection({ locale }: Props) {
         </section>
     );
 }
+

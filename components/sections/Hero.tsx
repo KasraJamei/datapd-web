@@ -1,12 +1,9 @@
-// components/sections/Hero.tsx
 import { Locale } from "../../lib/i18n";
 import { getMessages } from "../../lib/messages";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
 
-type Props = {
-    locale: Locale;
-};
+type Props = { locale: Locale };
 
 export default function Hero({ locale }: Props) {
     const m = getMessages(locale);
@@ -20,12 +17,10 @@ export default function Hero({ locale }: Props) {
                         {m.hero.title}{" "}
                         <span className="text-primary-main">{m.hero.titleHighlight}</span>.
                     </h1>
-                    <p className="section-description mx-auto lg:mx-0">
-                        {m.hero.subtitle}
-                    </p>
+                    <p className="section-description mx-auto lg:mx-0">{m.hero.subtitle}</p>
                     <div className="mt-6 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                         <Button variant="glass">{m.hero.ctaPrimary}</Button>
-                        <Button variant="outline">{m.hero.ctaSecondary}</Button>
+                        <Button variant="glass">{m.hero.ctaSecondary}</Button>
                     </div>
                     <div className="mt-12 grid gap-6 sm:grid-cols-2">
                         <Card className="flex items-start gap-3">
@@ -36,9 +31,7 @@ export default function Hero({ locale }: Props) {
                                 <p className="text-sm font-semibold text-text-primary">
                                     {m.hero.statOneTitle}
                                 </p>
-                                <p className="text-sm text-text-secondary">
-                                    {m.hero.statOneText}
-                                </p>
+                                <p className="text-sm text-text-secondary">{m.hero.statOneText}</p>
                             </div>
                         </Card>
                         <Card className="flex items-start gap-3">
@@ -49,9 +42,7 @@ export default function Hero({ locale }: Props) {
                                 <p className="text-sm font-semibold text-text-primary">
                                     {m.hero.statTwoTitle}
                                 </p>
-                                <p className="text-sm text-text-secondary">
-                                    {m.hero.statTwoText}
-                                </p>
+                                <p className="text-sm text-text-secondary">{m.hero.statTwoText}</p>
                             </div>
                         </Card>
                     </div>
